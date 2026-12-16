@@ -20,7 +20,7 @@ body {
 }
 
 main {
-    max-width: 760px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 56px 24px 72px;
 }
@@ -64,6 +64,45 @@ p { margin: 0 0 18px; }
     font-size: 19px;
     margin-top: 32px;
     max-width: 62ch;
+}
+
+/* Intro: the lead text with a column of photos beside it.
+   The column takes any number of photos; they stack at one width. */
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: 32px;
+    align-items: start;
+    margin-top: 34px;
+}
+
+.intro-text .lead {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.photos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.photo { margin: 0; }
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.photo figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
 }
 
 h2 {
@@ -134,7 +173,7 @@ li { margin-bottom: 10px; }
 .contact a { color: var(--accent); }
 
 footer {
-    max-width: 760px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 0 24px 64px;
     font-size: 13px;
@@ -162,6 +201,21 @@ footer a { color: var(--muted); }
     main { padding: 36px 18px 56px; }
     .lead { font-size: 17px; }
     .shots figure { width: 148px; }
+
+    /* One column: the text first, then the photos side by side. */
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-top: 26px;
+    }
+
+    .photos {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .photo { flex: 1 1 45%; min-width: 140px; }
 }
 
 .subtitle a { color: var(--accent); }
